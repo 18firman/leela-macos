@@ -1,39 +1,39 @@
 # Leela
 
-Monitor sistem macOS ringan di menu bar untuk memantau kesehatan SSD (TBW), kecepatan internet real-time, penggunaan kuota bulanan, baterai, dan performa dasar Mac.
+Lightweight macOS menu bar system monitor for tracking SSD health (TBW), real-time internet speed, monthly data usage, battery health, and core Mac performance.
 
-Leela dibuat sebagai proyek pertama untuk kebutuhan sehari-hari: menjaga umur pakai SSD yang sekarang jadi penyimpanan utama di hampir semua komputer, sekaligus mengontrol pemakaian data internet terutama saat sedang tethering dari HP.
+Leela started as a first project for everyday use: keeping an eye on SSD endurance (TBW) as all-SSD storage becomes standard, and keeping track of internet usage—especially when working off phone tethering/hotspots.
 
-## Kenapa Leela Dibuat?
+## Why Leela?
 
-Hampir semua Mac modern memakai SSD yang umurnya sangat bergantung pada TBW (Terabytes Written) — batas total data yang bisa ditulis ke SSD sebelum sel memorinya mulai menurun, dan angka TBW ini berbeda-beda tergantung kapasitas serta spesifikasi SSD. Aktivitas harian seperti cache browser, swap memory, atau edit file besar diam-diam terus menulis data ke SSD.
+Modern Macs rely on SSDs whose lifespan is tied to TBW (Terabytes Written), which varies by capacity and spec. Browser caches, swap activity, and heavy file work quietly add up over time.
 
-Di sisi lain, buat yang sering kerja di luar pakai tethering hotspot, tidak ada cara bawaan yang praktis di macOS untuk langsung melihat kecepatan download dan upload saat ini, total pemakaian internet bulan ini, serta riwayat per interface. Leela menyatukan semuanya di menu bar tanpa langganan.
+On the tethering side, macOS doesn't give you a quick built-in view of current download/upload rates, monthly totals, and per-interface history. Leela puts those checks in the menu bar without subscriptions or bloat.
 
-## Fitur Utama
+## Features
 
-- **Kesehatan SSD & TBW (NVMe SMART):** Total Bytes Written (TBW), Data Units Written dengan pemisah ribuan koma, Wear / Percentage Used, dan Available Spare.
-- **Kecepatan Internet & Kuota Bulanan:** Live speed download dan upload di menu bar dan dashboard, deteksi koneksi aktif (Wi-Fi atau LAN / Ethernet), ringkasan bulanan dengan bar proporsional, serta riwayat per interface yang disimpan lokal di `wifi_usage.json`.
-- **Dashboard Ringkas:** Grid cepat untuk CPU, RAM, Disk Free, SSD TBW, Battery & Cycle Count, Power / Adapter, dan Internet.
-- **Baterai & Daya:** Persentase daya, status pengisian, Cycle Count, FCC / Design Capacity (mAh), Current Capacity, Voltage, Amperage, Adapter Wattage, dan estimasi Battery Power (W).
-- **Performa & Info Sistem:** Active Cores / Total Logical Cores dan Uptime (tanpa memalsukan angka suhu jika sensor tidak melaporkannya).
-- **Tampilan & Kenyamanan:** Gaya Liquid Glass dengan toggle Light / Dark / System, polling ringan 3.0 detik, format angka ribuan koma standar internasional, dan tab About berisi info perangkat dinamis, path folder data lokal (dengan Copy Path), serta Instagram `@firmanmawlana`.
+- **SSD Health & TBW (NVMe SMART):** Total Bytes Written (TBW), Data Units Written with US comma grouping, Wear / Percentage Used, and Available Spare.
+- **Internet Speed & Monthly Usage:** Live download and upload rates in the menu bar and dashboard, active connection detection (Wi-Fi or LAN / Ethernet), monthly totals with proportional bars, and per-interface history stored locally in `wifi_usage.json`.
+- **Dashboard Overview:** Clean grid covering CPU, RAM, Disk Free, SSD TBW, Battery & Cycle Count, Power / Adapter, and Internet, plus monthly usage history.
+- **Battery & Power:** Charge percentage, charging status, Cycle Count, FCC / Design Capacity (mAh), Current Capacity, Voltage, Amperage, Adapter wattage, and estimated Battery Power (W).
+- **Sensors & System Info:** Active Cores / Total Logical Cores and Uptime (no fabricated temperature readings when sensors aren't exposed).
+- **UI & Ergonomics:** Liquid Glass styling with System / Light / Dark toggle, 3.0s polling interval, US comma grouping for large numbers, and an About tab with dynamic device context, copyable local data folder path, and Instagram `@firmanmawlana`.
 
-## Persyaratan Sistem
+## Requirements
 
-- macOS 14 (Sonoma) atau lebih baru
-- Mac Apple Silicon (M1 / M2 / M3 / M4) — diuji di MacBook Pro M1 Pro
-- Opsional: `smartmontools` (`smartctl`) lewat Homebrew untuk pembacaan NVMe SMART yang lengkap
+- macOS 14 (Sonoma) or later
+- Apple Silicon Mac (M1 / M2 / M3 / M4) — tested on MacBook Pro M1 Pro
+- Optional: `smartmontools` (`smartctl`) via Homebrew for full NVMe SMART reporting
 
-## Cara Install & Menjalankan
+## Install & Run
 
-### Pakai File Rilis
-1. Unduh `Leela-macOS.zip` dari halaman Releases.
-2. Ekstrak dan pindahkan `Leela.app` ke `Applications`.
-3. Buka `Leela.app` — ikon dan metriknya muncul di menu bar kanan atas.
+### Release Bundle
+1. Download `Leela-macOS.zip` from Releases.
+2. Extract it and move `Leela.app` to `Applications`.
+3. Launch `Leela.app` — it runs from the menu bar near the top-right of your screen.
 
-### Build dari Source
-Unduh atau clone repositori ini, masuk ke foldernya, lalu jalankan:
+### Build from Source
+Clone the repository, enter the directory, and run:
 
     swift build -c release
     mkdir -p "Leela.app/Contents/MacOS"
@@ -41,14 +41,14 @@ Unduh atau clone repositori ini, masuk ke foldernya, lalu jalankan:
     chmod +x "Leela.app/Contents/MacOS/Leela"
     open "Leela.app"
 
-## Privasi & Data Lokal
+## Privacy & Local Storage
 
-Semua data disimpan lokal di `~/Library/Application Support/Leela/` tanpa dikirim ke server mana pun.
+All data stays local under `~/Library/Application Support/Leela/`. Nothing is uploaded to external servers.
 
-## Kontak
+## Contact
 
-Firman Maulana — Instagram: @firmanmawlana
+Firman Maulana — Instagram: https://www.instagram.com/firmanmawlana/
 
-## Lisensi
+## License
 
 MIT License.
